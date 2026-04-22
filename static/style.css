@@ -1,0 +1,51 @@
+body {
+    background-color: #0b0e14;
+    color: #e0e6ed;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.navbar {
+    background-color: #1a1f29 !important;
+    border-bottom: 2px solid #00d4ff;
+}
+
+.card {
+    background-color: #1a1f29;
+    color: #ffffff;
+    border: 1px solid #2d3548;
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 212, 255, 0.2);
+}
+
+.progress {
+    background-color: #2d3548;
+    height: 10px;
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, #00d4ff, #005f73);
+}
+
+.table {
+    color: #e0e6ed;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #252d3d;
+    color: #00d4ff;
+}
+
+.btn-primary {
+    background-color: #00d4ff;
+    border: none;
+    color: #0b0e14;
+    font-weight: bold;
+}
+
+.btn-primary:hover {
+    background-color: #008fb3;
+}

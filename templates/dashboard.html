@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>🛰️ Multi-Agent Constellation Status</h2>
+    <span class="badge bg-success">MADRL Agent: Active</span>
+</div>
+
+<div class="row">
+    {% for sat in sats %}
+    <div class="col-md-4 mb-3">
+        <div class="card h-100">
+            <div class="card-header border-info">
+                <h5 class="mb-0">{{ sat.id }}</h5>
+            </div>
+            <div class="card-body">
+                <p class="mb-1">CPU Load: <strong>{{ sat.cpu }}%</strong></p>
+                <div class="progress mb-3">
+                    <div class="progress-bar" style="width: {{ sat.cpu }}%"></div>
+                </div>
+                <p>Latency: <span class="text-info">{{ sat.latency }}ms</span></p>
+                <p>Active Tasks: {{ sat.tasks }}</p>
+                <hr class="border-secondary">
+                <small class="text-secondary">AI RECO:</small>
+                <div class="text-info font-monospace">{{ action if loop.first else "Monitor" }}</div>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
+<h3 class="mt-5 mb-3">🔗 Active Service Chains (SFC)</h3>
+<div class="card bg-dark border-secondary">
+    <table class="table table-dark table-hover mb-0">
+        <thead>
+            <tr>
+                <th>Chain ID</th>
+                <th>Flow Path (Microservices)</th>
+                <th>Health Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>SFC-001</td>
+                <td>SAT-01 ➡️ SAT-02 ➡️ SAT-03</td>
+                <td><span class="badge bg-success">Optimal</span></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="card border-info bg-dark">
+            <div class="card-header bg-info text-dark"><strong>COORD_LOG: MADRL Decision Reasoning</strong></div>
+            <div class="card-body p-0">
+                <div class="table-responsive" style="max-height: 200px;">
+                    <table class="table table-dark table-sm mb-0">
+                        {% for log in logs %}
+                        <tr>
+                            <td class="text-secondary px-3">{{ log.time }}</td>
+                            <td class="text-info">[{{ log.sat }}]</td>
+                            <td class="font-monospace">{{ log.msg }}</td>
+                        </tr>
+                        {% endfor %}
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

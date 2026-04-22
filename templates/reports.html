@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-4">Network Analytics & MADRL Performance</h2>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card p-3 h-100">
+            <h5>Latency Distribution (ms)</h5>
+            <canvas id="latChart"></canvas>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="card p-3 h-100">
+            <h5>Reward Convergence (Training)</h5>
+            <canvas id="rewardChart"></canvas>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="card p-3 h-100">
+            <h5>Resource Utilization (%)</h5>
+            <canvas id="resourceChart"></canvas>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="card p-3 h-100">
+            <h5>Deployment Success Rate</h5>
+            <canvas id="successChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<script>
+const ctx1 = document.getElementById('latChart');
+new Chart(ctx1, {
+    type: 'bar',
+    data: {
+        labels: {{ data.labels | safe }},
+        datasets: [{ label: 'Latency', data: {{ data.latency }}, backgroundColor: '#00d4ff' }]
+    }
+});
+
+const ctx2 = document.getElementById('rewardChart');
+new Chart(ctx2, {
+    type: 'line',
+    data: {
+        labels: ['E1', 'E2', 'E3', 'E4', 'E5', 'E6'],
+        datasets: [{ label: 'Global Reward', data: {{ data.reward_trend }}, borderColor: '#2ecc71', tension: 0.3 }]
+    }
+});
+// Add this inside the <script> tag in reports.html
+const ctx3 = document.getElementById('resourceChart');
+new Chart(ctx3, {
+    type: 'polarArea',
+    data: {
+        labels: {{ data.labels | safe }},
+        datasets: [{
+            label: 'Avg CPU Load',
+            data: {{ data.resource_usage }},
+            backgroundColor: [
+                'rgba(0, 212, 255, 0.5)',
+                'rgba(46, 204, 113, 0.5)',
+                'rgba(155, 89, 182, 0.5)',
+                'rgba(241, 196, 15, 0.5)',
+                'rgba(231, 76, 60, 0.5)'
+            ]
+        }]
+    },
+    options: {
+        plugins: { legend: { labels: { color: 'white' } } }
+    }
+});
+
+
+// ... (existing chart scripts) ...
+
+const ctx4 = document.getElementById('successChart');
+new Chart(ctx4, {
+    type: 'doughnut',
+    data: {
+        labels: ['Success', 'Failure/Congestion'],
+        datasets: [{
+            data: [{{ data.success_rate }}, 100 - {{ data.success_rate }}],
+            backgroundColor: ['#2ecc71', '#e74c3c'],
+            borderWidth: 0
+        }]
+    },
+    options: {
+        plugins: {
+            legend: { position: 'bottom', labels: { color: 'white' } }
+        },
+        cutout: '70%'
+    }
+});
+</script>
+{% endblock %}
